@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Trend Shine By Devu – Anti-tarnish Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c1c1c;--mute:#6f6f6f;--line:#e8e8e8;--heart:#c2185b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:400;line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;letter-spacing:.04em}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:.95rem;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.wl-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:#fff;padding:8px 16px;border-radius:99px;font-size:.9rem}
+.wl-btn svg{width:18px;height:18px}
+.count{min-width:20px;height:20px;border-radius:99px;background:var(--ink);color:#fff;font-size:.75rem;display:grid;place-items:center;padding:0 5px}
+.hero{padding:96px 0 80px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:12em;margin:0 auto 18px}
+.hero p{color:var(--mute);max-width:34em;margin:0 auto 30px;font-weight:300;font-size:1.1rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 30px;border-radius:2px;font-size:.95rem}
+.btn.ghost{background:#fff;color:var(--ink)}
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:2.4rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 16px;border-radius:99px;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 22px}
+.card{position:relative}
+.pic{aspect-ratio:1/1;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.pic svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:1.2}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:0}
+.heart svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.heart[aria-pressed="true"] svg{fill:var(--heart);stroke:var(--heart)}
+.card h3{font-size:1.35rem;margin-top:12px}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.price{color:var(--ink);font-weight:500}
+.feat{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.feat h3{font-size:1.4rem;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute);font-size:.95rem}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{color:var(--mute);margin:10px 0 0}
+.contact{text-align:center}
+.contact p{color:var(--mute);margin:12px 0 26px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.88rem;text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;z-index:30}
+.scrim.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+aside.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:1.7rem}
+.x{border:0;background:#fff;font-size:1.6rem;line-height:1;padding:4px 8px}
+.list{flex:1;overflow:auto;padding:8px 20px}
+.row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .t{width:56px;height:56px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.row .t svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.row .i{flex:1}.row .i b{font-weight:500;display:block}.row .i span{color:var(--mute);font-size:.88rem}
+.rm{border:0;background:#fff;color:var(--mute);text-decoration:underline;font-size:.85rem}
+.empty{color:var(--mute);padding:36px 0;text-align:center}
+.df{padding:18px 20px;border-top:1px solid var(--line)}
+.df .btn{width:100%;text-align:center}
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative}
+.sp{position:absolute;border:1px solid var(--ink);opacity:.5;transform:rotate(45deg);animation:fl 7s ease-in-out infinite}
+.s1{width:22px;height:22px;left:11%;top:26%}.s2{width:34px;height:34px;right:12%;top:38%;animation-delay:-2s}.s3{width:14px;height:14px;left:24%;bottom:16%;animation-delay:-4s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-18px) rotate(135deg)}}
+.rot{display:inline-block;border-bottom:1px solid var(--ink);transition:opacity .35s,transform .35s}.rot.out{opacity:0;transform:translateY(10px)}
+.mq{overflow:hidden;border-bottom:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:38px;padding-right:38px;animation:mq 24s linear infinite}
+.mq span{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rvl{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rvl.in{opacity:1;transform:none}
+.pic svg{transition:transform .5s}.card:hover .pic svg{transform:rotate(8deg) scale(1.08)}
+.card .pic{transition:transform .4s}.card:hover .pic{transform:translateY(-4px)}
+.card.pp{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.add{width:100%;margin-top:10px;border:1px solid var(--ink);background:#fff;padding:9px;border-radius:2px;transition:background .2s,color .2s}.add:hover{background:var(--ink);color:#fff}
+.bump{animation:bm .4s}@keyframes bm{40%{transform:scale(1.15)}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.opt{border:1px solid var(--line);padding:20px;transition:border-color .2s,transform .2s}.opt:hover{border-color:var(--ink);transform:translateY(-3px)}.opt b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:500;display:block}.opt span{color:var(--mute);font-size:.9rem}
+.pg{padding:12px 20px;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--mute)}.pgb{height:4px;background:var(--line);margin-bottom:8px}.pgb i{display:block;height:100%;background:var(--ink);width:0;transition:width .5s}
+.q{display:flex;align-items:center;gap:8px;margin-top:6px}.q button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:50%;padding:0}
+.tot{display:flex;justify-content:space-between;color:var(--mute);font-size:.92rem;margin-bottom:6px}.tot.g{color:var(--ink);font-weight:500;font-size:1.05rem;margin:10px 0 14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.modal{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:50;display:none;overflow:auto;padding:20px}.modal.on{display:block}
+.box{background:#fff;border:1px solid var(--ink);max-width:520px;margin:0 auto}
+.pad{padding:20px}.pad input{width:100%;margin-bottom:10px;padding:12px;border:1px solid var(--line);border-radius:2px;font:inherit}
+.po{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:12px;margin-bottom:8px;cursor:pointer}.po:has(input:checked){border-color:var(--ink)}.po input{width:auto;margin:0}.po b{font-weight:500;display:block}.po span{color:var(--mute);font-size:.85rem}
+.err{color:#b00020;min-height:1.3em;margin:6px 0}
+.vid{aspect-ratio:16/9;border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);width:100%}.vid video{width:100%;height:100%;object-fit:cover;background:#fff;display:block}
+.play{width:72px;height:72px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;animation:pl 2.4s ease-in-out infinite}.play svg{width:26px;height:26px;fill:var(--ink)}@keyframes pl{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}.sp,.mq div,.card.pp,.bump{animation:none}}
+@media(max-width:640px){.wl-btn{padding:8px 11px}nav{gap:8px}nav a{display:none}.hero{padding:64px 0 56px}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}html{scroll-behavior:auto}}
+.dd{position:relative;height:64px;display:flex;align-items:center}
+.car{font-size:.7rem}
+.menu{position:absolute;top:100%;left:-18px;min-width:190px;background:#fff;border:1px solid var(--line);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.dd.shut .menu{opacity:0;visibility:hidden}
+.menu a{display:block;padding:9px 20px;color:var(--ink);font-size:.95rem}
+.menu a:hover,.menu a:focus-visible{background:#f5f5f5}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px}
+.bw{position:relative;aspect-ratio:1/1}
+.blob{width:100%;height:100%;overflow:hidden;background:var(--tint,#f7e3e6);border-radius:60% 40% 55% 45%/55% 45% 60% 40%;animation:mph 9s ease-in-out infinite;transition:border-radius .3s ease-out}
+.bw.live .blob{animation:none}
+@keyframes mph{50%{border-radius:42% 58% 45% 55%/58% 42% 52% 48%}}
+.bimg{width:100%;height:100%;display:grid;place-items:center;transition:transform .3s ease-out}
+.bimg svg{width:42%;height:42%;stroke:var(--ink);fill:none;stroke-width:1.2}
+.bimg img{width:100%;height:100%;object-fit:cover;display:block}
+.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.55),transparent 55%)}
+.badge{position:absolute;left:14px;bottom:12px;background:#f6e4e6;border-radius:99px;padding:3px 14px;font-size:.82rem}
+.gcard h3{font-size:1.35rem;margin-top:12px}
+.gmeta{display:flex;gap:12px;align-items:baseline;color:var(--mute);font-size:.95rem}.gmeta s{font-size:.88rem}
+.more{text-align:center;margin-top:36px}
+.pill{border:0;background:#f6e4e6;color:var(--ink);padding:15px 44px;border-radius:99px;font-size:.95rem;transition:background .2s,color .2s}.pill:hover{background:var(--ink);color:#fff}
+.reels{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.reel{flex:1 0 220px;aspect-ratio:9/16;position:relative;overflow:hidden;border:0;padding:0;border-radius:14px;background:linear-gradient(165deg,#dde0e8,#b4b8c4);scroll-snap-align:start}
+.reel .rp,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sw{transform-box:view-box;animation:sway 2.6s ease-in-out infinite alternate;animation-play-state:paused}
+.reel.on .sw{animation-play-state:running}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.rtag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:3px 12px;font-size:.82rem}
+.rpi{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:opacity .2s}.rpi svg{width:14px;height:14px;fill:var(--ink)}.reel.on .rpi{opacity:0}
+@media(prefers-reduced-motion:reduce){.blob,.sw{animation:none}}
+.cats{background:#fff6f2;display:none}
+.cats .wrap{display:flex;gap:44px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cats a{padding:15px 0;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid transparent;flex:none}
+.cats a:first-child{margin-left:auto}.cats a:last-child{margin-right:auto}
+.cats a:hover{border-bottom-color:var(--ink)}
+@media(max-width:640px){.cats .wrap{gap:28px}}
+footer a{text-decoration:underline}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns .add{margin-top:0;width:auto;flex:1}
+.buy{flex:1;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:9px;border-radius:2px}
+#catpage{display:none;padding-top:40px}
+body.catview #catpage{display:block}
+body.catview .hero,body.catview .mq,body.catview #shop,body.catview #gifting,body.catview #video{display:none}
+.crumb{font-size:.88rem;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:underline}
+.ccount{color:var(--mute)}
+a.pill{display:inline-block}
+#prodpage{display:none;padding-top:40px}
+body.prodview #catpage{display:none}
+body.prodview #prodpage{display:block}
+.pd{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:start}
+.pdpic{aspect-ratio:1/1;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.pdpic svg{width:40%;height:40%;stroke:var(--ink);fill:none;stroke-width:1.2}
+.pdinfo h2{font-size:2.6rem;margin-bottom:10px}
+.pdprice{font-size:1.4rem;font-weight:500;margin-bottom:16px}.pdprice s{color:var(--mute);font-weight:400;font-size:1.05rem;margin-right:6px}
+.pdesc{color:var(--mute);margin:0 0 16px}
+.pdl{margin:0 0 22px;padding-left:18px;color:var(--mute)}
+.pdbtns{margin-bottom:12px}.pdbtns .add,.pdbtns .buy{padding:14px}
+.wlbtn{border:0;background:#fff;text-decoration:underline;padding:6px 0;color:var(--ink)}
+.card h3 a:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 22px}
+.tile{display:block;text-align:center}.tile h3{font-size:1.5rem}
+.tmeta{color:var(--mute);font-size:.9rem}
+.hero{background:radial-gradient(circle at 15% 20%,rgba(246,228,230,.95),transparent 45%),radial-gradient(circle at 85% 30%,rgba(255,236,214,.9),transparent 42%),radial-gradient(circle at 50% 110%,rgba(244,229,236,.9),transparent 55%),linear-gradient(180deg,#fff6f2,#fffaf7);background-size:cover;background-position:center}
+.hero.img{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--hero-img)}
+.hslot{position:absolute;inset:14px;border:2px dashed rgba(28,28,28,.3);border-radius:10px;display:flex;justify-content:center;align-items:flex-start;padding-top:10px;color:var(--mute);font-size:.82rem;cursor:pointer;z-index:0}
+html{-webkit-text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.vslot{aspect-ratio:16/9;border:2px dashed rgba(28,28,28,.3);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--mute);cursor:pointer;padding:20px}
+#vplayer{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;object-fit:contain}
+body.catview #qvideo{display:none}
+@media(hover:none){.card:hover .pic,.card:hover .pic svg{transform:none}}
+@media(max-width:900px){html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .bar{height:58px}.logo{font-size:1.45rem}
+ .hero{padding:52px 0 44px}.hero p{font-size:1rem}.hero .btn{padding:13px 26px}
+ .sp{display:none}
+ .head h2{font-size:1.9rem}
+ .grid,.tiles,.ggrid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+ .card h3{font-size:1.1rem;margin-top:8px}
+ .meta{font-size:.8rem}
+ .btns{flex-direction:column;gap:6px}
+ .btns .add,.btns .buy{flex:none}
+ .pdinfo .btns{flex-direction:row}
+ .pdinfo .btns .add,.pdinfo .btns .buy{flex:1}
+ .add,.buy,.btn{min-height:44px}
+ .heart{width:44px;height:44px;top:6px;right:6px}
+ .q button{width:36px;height:36px}
+ .x{padding:10px 14px}
+ .pd{gap:24px}.pdinfo h2{font-size:2rem}
+ .modal{padding:0}.box{max-width:none;min-height:100%;border:0}
+ .reel{flex:0 0 68%}
+}
+@media(max-width:480px){.lbl{display:none}.wl-btn{padding:9px 12px}}
+
+
+
+
+.tc{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+@media(min-width:901px){nav{gap:20px}}
+@media(max-width:1180px){nav a[href="#why"]{display:none}}
+@media(max-width:1020px){.dd{display:none}}
+@media(max-width:900px){.cats{display:block}.tc{display:none}}
+#polpage{display:none;padding-top:40px}
+body.polview #polpage{display:block}
+body.polview #catpage,body.polview #why,body.polview #faq{display:none}
+.pol h3{font-size:1.4rem;margin:26px 0 6px}.pol p,.pol li{color:var(--mute);margin:0 0 10px}.pol ul{padding-left:18px;margin:0 0 10px}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-bottom:14px}
+.flinks a{text-decoration:none;font-size:.95rem}
+.flinks a:hover{text-decoration:underline}
+.flinks a+a::before{content:"·";display:inline-block;margin:0 14px;color:var(--mute)}
+body.adminview header,body.adminview main,body.adminview footer{display:none}
+#adminpage{display:none;background:#fff;min-height:100vh}body.adminview #adminpage{display:block}
+.adw{max-width:900px;margin:0 auto;padding:0 20px 80px}
+.adtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);background:#fff;padding:14px 0;border-bottom:1px solid var(--line);z-index:5}
+.adtop h2{font-size:2rem}.adbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admsg,.admut{color:var(--mute);font-size:.88rem}
+.adtabs{display:flex;gap:8px;margin:18px 0}
+.adbar{display:flex;gap:10px;margin-bottom:8px}
+.pc{border:1px solid var(--line);margin-bottom:8px}.pc summary{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;flex-wrap:wrap}
+.pt{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}.pt svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:12px;border-top:1px solid var(--line)}
+.pf label,.adset label{display:block;font-size:.85rem;color:var(--mute)}.fw{grid-column:1/-1}
+.pf label.ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem}.pf label.ck input{width:auto}
+.adset{display:grid;gap:14px;max-width:460px}
+.adw input:not([type=checkbox]):not([type=file]),.adw select,.adw textarea{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:2px;font:inherit;color:var(--ink);background:#fff}
+.adw textarea{font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.adw .btn{padding:10px 18px}.adw .adbar .btn{white-space:nowrap}
+footer.sf{background:#2a262b;color:#d6ccd2;border:0;padding:56px 0 22px;text-align:left;font-size:1rem;font-family:"DM Sans",system-ui,sans-serif}
+.sf .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.sf .fb{font-family:"Playfair Display",Georgia,serif;font-size:2.8rem;letter-spacing:.1em;text-transform:uppercase;color:#e6c566;font-weight:600;line-height:1;margin-bottom:14px}
+.sf .fby{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:#e6c566;font-weight:500;margin:0 0 6px}
+.sf p{margin:0}
+.sf h4{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.6rem;color:#e6c566;margin:0 0 18px}
+.sf ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sf a{text-decoration:none;color:#d6ccd2}.sf a:hover{color:#fff;text-decoration:underline}
+.sf .fl{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:18px;text-align:center;font-size:.85rem;color:#a99fa6}
+.sf .flinks a+a::before{color:#7d737a}
+@media(max-width:800px){.sf .fg{grid-template-columns:1fr 1fr}.sf .fg>div:first-child{grid-column:1/-1}}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;font-size:.9rem;letter-spacing:.1em;line-height:1;white-space:nowrap}.logo .lb{display:block;font-size:2.2rem;text-transform:uppercase;letter-spacing:.08em;line-height:1;margin-top:2px}
+@media(max-width:640px){.logo{font-size:.72rem}.logo .lb{font-size:1.7rem}}
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style id="customcss"></style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#top">Trend Shine By <span class="lb">Devu</span></a>
+  <nav aria-label="Main">
+    <div class="dd"><a href="#shop" id="navAll">All products <span class="car" aria-hidden="true">▾</span></a><div class="menu"><a href="#shop" data-cat="All">All</a><a href="#shop" data-cat="Earrings">Earrings</a><a href="#shop" data-cat="Bracelets">Bracelets</a><a href="#shop" data-cat="Necklaces">Necklaces</a><a href="#shop" data-cat="Rings">Rings</a><a href="#shop" data-cat="Kada">Kada</a><a href="#shop" data-cat="Gifting">Gifting</a></div></div><a class="tc" href="#shop" data-cat="New Arrivals">New Arrivals</a><a class="tc" href="#shop" data-cat="Best Sellers">Best Sellers</a><a href="#why">Why us</a>
+    <button class="wl-btn" id="openWl" aria-label="Open wishlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3 5 6.4 5c2.1 0 3.6 1.2 5.6 3.4C14 6.2 15.500 5 17.600 5 21 5 22.900 8.400 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg>
+      <span class="lbl">Wishlist</span> <span class="count" id="count">0</span></button><button class="wl-btn" id="openCart" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span class="lbl">Bag</span> <span class="count" id="ccount">0</span>
+    </button>
+  </nav>
+</div>
+<div class="cats" role="navigation" aria-label="Categories"><div class="wrap"><a href="#shop" data-cat="New Arrivals">New Arrivals</a><a href="#shop" data-cat="Best Sellers">Best Sellers</a></div></div></header>
+
+<main id="top">
+<div class="hero" id="hero"><label class="hslot" id="hslot"><input type="file" accept="image/*" id="hfile" hidden><span>Banner space: click to preview your image (best size 1920 × 700 px)</span></label><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><div class="wrap">
+  <h1>Jewellery that shines<br><span class="rot" id="rot">in the shower</span></h1>
+  <p>Anti-tarnish, waterproof and gentle on skin. Pieces made for every day.</p>
+  <a class="btn" href="#shop">Shop the collection</a>
+</div></div>
+
+<div class="mq" aria-hidden="true"><div><span>Anti-tarnish</span><span>◇</span><span>Waterproof</span><span>◇</span><span>Skin-friendly</span><span>◇</span><span>Free shipping above ₹499</span><span>◇</span><span>Anti-tarnish</span><span>◇</span><span>Waterproof</span><span>◇</span><span>Skin-friendly</span><span>◇</span><span>Free shipping above ₹499</span><span>◇</span></div></div>
+<section id="catpage"><div class="wrap">
+  <div class="crumb"><a href="#top">Home</a> / <span id="cCrumb"></span></div>
+  <div class="head"><h2 id="cTitle"></h2><span class="ccount" id="cCount"></span></div>
+  <div class="grid" id="cgrid"></div>
+  <p class="empty" id="cEmpty" hidden>No pieces here yet. Check back soon.</p>
+  <div class="more"><a class="pill" href="#shop">← Back to all products</a></div>
+</div></section>
+<section id="prodpage"><div class="wrap">
+  <div class="crumb"><a href="#top">Home</a> / <a id="pCatLink" href="#shop"></a> / <span id="pCrumb"></span></div>
+  <div class="pd">
+    <div class="pdpic" id="pPic"></div>
+    <div class="pdinfo">
+      <h2 id="pName"></h2>
+      <div class="pdprice" id="pPrice"></div>
+      <p class="pdesc" id="pDesc"></p>
+      <ul class="pdl"><li>Anti-tarnish and waterproof</li><li>Gentle on skin</li><li>Free shipping above ₹499</li><li>Easy returns: message us within 7 days of delivery</li></ul>
+      <div class="btns pdbtns"><button class="add" id="pAdd">Add to bag</button><button class="buy" id="pBuy">Buy now</button></div>
+      <button class="wlbtn" id="pWl"></button>
+    </div>
+  </div>
+  <div class="head" style="margin-top:56px"><h2 style="font-size:1.8rem">You may also like</h2></div>
+  <div class="grid" id="rgrid"></div>
+</div></section>
+<section id="polpage" class="pol"><div class="wrap" style="max-width:760px">
+  <div class="crumb"><a href="#top">Home</a> / <span id="polCrumb"></span></div>
+  <div class="head"><h2 id="polTitle"></h2></div>
+  <div id="polBody"></div>
+</div></section>
+<section id="shop"><div class="wrap">
+  <div class="head">
+    <h2>Shop by category</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category" style="display:none"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="more"><a class="pill" href="#all-products">View all products</a></div>
+  <div class="grid" id="grid" style="display:none"></div>
+</div></section>
+
+<section id="gifting"><div class="wrap">
+  <div class="head"><h2>Gifting</h2></div>
+  <div class="ggrid" id="ggrid"></div>
+  <div class="more"><button class="pill" id="gAll">View all</button></div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <div class="head" style="justify-content:center"><h2>See it shine</h2></div>
+  <div class="reels" id="reels"></div>
+</div></section>
+
+<section class="feat" id="why"><div class="wrap">
+  <div><h3>Anti-tarnish</h3><p>Coated to resist fading, wear after wear.</p></div>
+  <div><h3>Waterproof</h3><p>Wear it in the shower, at the gym or in the rain.</p></div>
+  <div><h3>Skin-friendly</h3><p>Hypoallergenic materials, with no skin rashes.</p></div>
+  <div><h3>Easy returns</h3><p>Not right? Message us within 7 days of delivery.</p></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap" style="max-width:720px">
+  <div class="head"><h2>Questions</h2></div>
+  <details><summary>How long does delivery take?</summary><p>Orders ship in 1–2 business days and arrive in 3–5 business days.</p></details>
+  <details><summary>How do I care for my jewellery?</summary><p>Keep it away from perfume, store it in the pouch and wipe it with a soft cloth.</p></details>
+  <details><summary>Is it safe for sensitive skin?</summary><p>Yes. Our pieces are hypoallergenic. Message us first if you have a known metal allergy.</p></details>
+  <details><summary>How do I order?</summary><p>Save pieces to your wishlist, then send it to us on WhatsApp and we will confirm your order.</p></details>
+</div></section>
+
+<section id="qvideo"><div class="wrap" style="max-width:860px">
+  <div class="head" style="justify-content:center"><h2>See it in action</h2></div>
+  <label class="vslot" id="vslot"><input type="file" accept="video/*" id="vfile" hidden><span>Video space: click to preview your video<br><small>Best: a short MP4, 16:9</small></span></label>
+  <video id="vplayer" controls playsinline preload="metadata" style="display:none"></video>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2 style="font-size:2.4rem">Order or ask us anything</h2>
+  <p>Message us on WhatsApp and we reply the same day.</p>
+  <a class="btn" id="waMain" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div></section>
+</main>
+
+<footer class="sf"><div class="wrap"><div class="fg">
+<div><div class="fby">Trend Shine By</div><div class="fb">Devu</div><p>Wear your shine. Own your style.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#all-products">Shop all</a></li><li><a href="#new-arrivals">New arrivals</a></li><li><a href="#best-sellers">Best sellers</a></li><li><a href="#gift-sets">Gifting</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h4>Help</h4><ul><li><a href="#faq">FAQs</a></li><li><a href="#shipping-policy">Shipping</a></li><li><a href="#refund-policy">Returns</a></li><li><a href="#privacy-policy">Privacy</a></li><li><a href="#terms-of-service">Terms of service</a></li></ul></div>
+<div><h4>Follow along</h4><ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a id="waFoot" href="#contact" target="_blank" rel="noopener">WhatsApp ↗</a></li></ul></div>
+</div>
+<div class="fl">© 2026 <span id="fbrand">Trend Shine By Devu</span>. All rights reserved.</div></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="cart" aria-label="Bag" aria-hidden="true">
+  <div class="dh"><h2>Your bag</h2><button class="x" id="closeCart" aria-label="Close bag">×</button></div>
+  <div class="pg"><div class="pgb"><i id="pgf"></i></div><span id="pgt"></span></div>
+  <div class="list" id="cartList"></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><span id="sub"></span></div><div class="tot"><span>Shipping</span><span id="shp"></span></div><div class="tot g"><span>Total</span><span id="tt"></span></div><button class="btn" id="goCo" style="width:100%">Checkout</button></div>
+</aside>
+<div class="modal" id="co" role="dialog" aria-modal="true" aria-label="Checkout"><div class="box">
+  <div class="dh"><h2>Checkout</h2><button class="x" id="closeCo" aria-label="Close checkout">×</button></div>
+  <div class="pad" id="coForm">
+    <input id="fn" placeholder="Full name" autocomplete="name"><input id="ph" placeholder="Phone number" inputmode="tel" autocomplete="tel"><input id="ad" placeholder="Delivery address" autocomplete="street-address"><input id="pin" placeholder="Pincode" inputmode="numeric" autocomplete="postal-code">
+    <h3 style="font-size:1.5rem;margin:14px 0 10px">Payment (UPI only)</h3><div id="payOpts"></div>
+    <p class="err" id="err"></p><button class="btn" id="place" style="width:100%">Place order</button>
+  </div>
+  <div class="pad" id="coPay" hidden style="text-align:center"><h3 style="font-size:1.7rem;margin-bottom:6px">Scan to pay</h3><p id="payAmt" style="color:var(--mute);margin:0 0 14px"></p><div id="qr" style="display:inline-block;padding:10px;border:1px solid var(--line);background:#fff"></div><p style="color:var(--mute);font-size:.9rem;margin:14px 0 4px">Scan with GPay, PhonePe, Paytm or any UPI app.</p><p style="font-size:.9rem;margin:0 0 16px">UPI ID: <b id="upiId"></b></p><a id="upiLink" class="btn ghost" href="#" style="display:block;text-align:center;margin-bottom:10px">Open UPI app</a><button class="btn" id="paidBtn" style="width:100%">I have paid</button></div>
+  <div class="pad" id="coDone" hidden><h3 style="font-size:1.8rem;margin-bottom:8px">Your order is confirmed</h3><p id="doneTxt" style="color:var(--mute)"></p><button class="btn" id="doneClose" style="width:100%;margin-top:18px">Continue shopping</button></div>
+</div></div>
+<div id="adminpage"></div>
+<div class="toast" id="toast" role="status"></div>
+<aside id="drawer" aria-label="Wishlist" aria-hidden="true">
+  <div class="dh"><h2>Your wishlist</h2><button class="x" id="closeWl" aria-label="Close wishlist">×</button></div>
+  <div class="list" id="wlList"></div>
+  <div class="df"><a class="btn" id="waSend" href="#" target="_blank" rel="noopener">Send wishlist on WhatsApp</a></div>
+</aside>
+
+<script>
+// Replace with your own number (country code, no + or spaces)
+var WHATSAPP = "910000000000";
+// Your business name, shown in the order confirmation
+var BRAND = "Trend Shine By Devu";
+// Your UPI ID for the payment QR code (for example yourname@okhdfcbank)
+var UPI_ID = "yourname@upi";
+var pending = null;
+var PRODUCTS = [
+ {id:1,name:"Twin Hoop Earrings",cat:"Earrings",price:499,ic:"o",best:1},
+ {id:2,name:"Pearl Drop Earrings",cat:"Earrings",price:599,ic:"d",new:1},
+ {id:3,name:"Charm Bracelet",cat:"Bracelets",price:799,ic:"o",best:1},
+ {id:4,name:"Slim Chain Bracelet",cat:"Bracelets",price:649,ic:"l"},
+ {id:5,name:"Layered Necklace",cat:"Necklaces",price:899,ic:"l",best:1},
+ {id:6,name:"Solitaire Pendant",cat:"Necklaces",price:749,ic:"d",new:1},
+ {id:7,name:"Stackable Ring Set",cat:"Rings",price:549,ic:"o",new:1},
+ {id:8,name:"Gift Hamper",cat:"Gifting",price:1499,ic:"d"},
+ {id:9,name:"Classic Stud Set",cat:"Earrings",price:399,ic:"o",best:1},
+ {id:10,name:"Huggie Hoops",cat:"Earrings",price:449,ic:"o"},
+ {id:11,name:"Heart Drop Earrings",cat:"Earrings",price:549,ic:"d",new:1},
+ {id:12,name:"Tennis Bracelet",cat:"Bracelets",price:899,ic:"l"},
+ {id:13,name:"Bangle Pair",cat:"Bracelets",price:699,ic:"o",new:1},
+ {id:14,name:"Evil Eye Bracelet",cat:"Bracelets",price:449,ic:"l",best:1},
+ {id:15,name:"Initial Pendant",cat:"Necklaces",price:649,ic:"d",best:1},
+ {id:16,name:"Heart Charm Necklace",cat:"Necklaces",price:599,ic:"o"},
+ {id:17,name:"Snake Chain Choker",cat:"Necklaces",price:549,ic:"l",new:1},
+ {id:18,name:"Twisted Band Ring",cat:"Rings",price:349,ic:"o",best:1},
+ {id:19,name:"Signet Ring",cat:"Rings",price:499,ic:"o"},
+ {id:20,name:"Pearl Cocktail Ring",cat:"Rings",price:599,ic:"d",new:1},
+ {id:21,name:"Adjustable Heart Ring",cat:"Rings",price:399,ic:"o"},
+ {id:22,name:"Classic Gold Kada",cat:"Kada",price:799,ic:"o",best:1},
+ {id:23,name:"Textured Kada",cat:"Kada",price:899,ic:"o"},
+ {id:24,name:"Slim Open Kada",cat:"Kada",price:649,ic:"l",new:1},
+ {id:25,name:"Pearl Kada",cat:"Kada",price:999,ic:"d"}
+];
+var ICONS={
+ o:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="13"/><circle cx="24" cy="10" r="3"/></svg>',
+ d:'<svg viewBox="0 0 48 48"><path d="M24 40 8 18l6-8h20l6 8z"/><path d="M8 18h32M18 10l6 30 6-30"/></svg>',
+ l:'<svg viewBox="0 0 48 48"><path d="M8 12c0 20 32 20 32 0"/><path d="M12 12c0 14 24 14 24 0"/></svg>'
+};
+var TILEIC={
+ Earrings:'<svg viewBox="0 0 48 48"><g transform="translate(0 6)"><circle cx="14" cy="6" r="2"/><path d="M14 8v8"/><path d="M14 16 8 26A6 6 0 0 0 20 26z"/><circle cx="34" cy="6" r="2"/><path d="M34 8v8"/><path d="M34 16 28 26A6 6 0 0 0 40 26z"/></g></svg>',
+ Necklaces:'<svg viewBox="0 0 48 48"><path d="M8 10c0 22 32 22 32 0"/><path d="M24 27l4 5-4 7-4-7z"/><path d="M20 32h8"/></svg>',
+ Rings:'<svg viewBox="0 0 48 48"><circle cx="24" cy="31" r="11"/><path d="M18 13l3-5h6l3 5-6 7z"/><path d="M18 13h12"/></svg>',
+ Bracelets:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="17" ry="11" stroke-dasharray="4 2.5"/><ellipse cx="24" cy="24" rx="13" ry="7"/><circle cx="24" cy="39" r="3"/></svg>',
+ Kada:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="11"/><path d="M24 8v3M24 37v3M8 24h3M37 24h3"/></svg>',
+ Gifting:'<svg viewBox="0 0 48 48"><rect x="9" y="22" width="30" height="18"/><path d="M7 16h34v6H7zM24 16v24M24 16c-4-7-11-6-9-1M24 16c4-7 11-6 9-1"/></svg>'
+};
+var HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.500-4.600-9.500-9.200C1.100 8.400 3 5 6.400 5c2.100 0 3.600 1.200 5.600 3.400C14 6.200 15.500 5 17.600 5 21 5 22.900 8.400 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg>';
+var wish=[], cat="All", anim=true, curCat=null, curProd=null;
+try{ wish=JSON.parse(localStorage.getItem("wishlist")||"[]"); if(!Array.isArray(wish)) wish=[]; }catch(e){ wish=[]; }
+function save(){ try{ localStorage.setItem("wishlist",JSON.stringify(wish)); }catch(e){} }
+function rupee(n){ return "₹"+n.toLocaleString("en-IN"); }
+// Gifting showcase. img: your photo as a data: URI (blank = placeholder)
+var GIFTS=[
+ {id:101,name:"Blush Gift Hamper",cat:"Gifting",mrp:1599,price:1299,ic:"g",tint:"#f7e1e5",img:""},
+ {id:102,name:"Bliss Jewellery Hamper",cat:"Gifting",mrp:1999,price:1599,ic:"g",tint:"#f4e5ec",img:""},
+ {id:103,name:"Sweet Surprise Hamper",cat:"Gifting",price:799,ic:"g",tint:"#f7e8dc",img:""},
+ {id:104,name:"The Luxe Glam Box",cat:"Gifting",mrp:2499,price:1899,ic:"g",tint:"#efe3ee",img:""}
+];
+ICONS.g='<svg viewBox="0 0 48 48"><rect x="8" y="22" width="32" height="18"/><rect x="6" y="15" width="36" height="7"/><path d="M24 15v25M24 15c-3-7-11-6-9-2 1 3 6 2 9 2zM24 15c3-7 11-6 9-2-1 3-6 2-9 2z"/></svg>';
+GIFTS.forEach(function(g){g.gift=1;}); PRODUCTS=PRODUCTS.concat(GIFTS);
+function byId(id){ return PRODUCTS.filter(function(p){return p.id===id})[0]; }
+
+function renderFilters(){
+  var cats=["All","New Arrivals","Best Sellers"]; PRODUCTS.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+  var f=document.getElementById("filters"); f.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button"); b.className="chip"; b.textContent=c;
+    b.setAttribute("aria-pressed",String(c===cat));
+    b.onclick=function(){ var s=slugOf(c); if(c!=="All"&&s){ location.hash=s; return; } cat=c; renderFilters(); anim=true; renderGrid(); anim=false; };
+    f.appendChild(b);
+  });
+}
+function renderGrid(gid,cc,lst){ cc=cc||cat;
+  var g=document.getElementById(gid||"grid"); g.innerHTML="";
+  (lst||PRODUCTS.filter(function(p){return inCat(p,cc)})).forEach(function(p){
+    var on=wish.indexOf(p.id)>-1;
+    var d=document.createElement("div"); d.className="card"+(anim?" pp":""); d.style.animationDelay=(g.children.length*60)+"ms";
+    d.innerHTML='<a class="pic" href="#product-'+p.id+'" aria-label="View '+esc(p.name)+'">'+pic(p)+'</a>'+
+      '<button class="heart" aria-pressed="'+on+'" aria-label="'+(on?"Remove ":"Add ")+esc(p.name)+(on?" from":" to")+' wishlist">'+HEART+'</button>'+
+      '<h3><a href="#product-'+p.id+'">'+esc(p.name)+'</a></h3><div class="meta"><span>'+esc(p.cat)+'</span><span class="price">'+rupee(p.price)+'</span></div><div class="btns"><button class="add">Add to bag</button><button class="buy">Buy now</button></div>';
+    d.querySelector(".heart").onclick=function(){ toggle(p.id); };
+    d.querySelector(".add").onclick=function(){ addCart(p.id); };
+    d.querySelector(".buy").onclick=function(){ addCart(p.id); openD(false); openC(true); };
+    g.appendChild(d);
+  });
+}
+function toggle(id){
+  var i=wish.indexOf(id);
+  if(i>-1) wish.splice(i,1); else wish.push(id);
+  save(); update();
+}
+function renderDrawer(){
+  var l=document.getElementById("wlList"); l.innerHTML="";
+  if(!wish.length){ l.innerHTML='<div class="empty">Your wishlist is empty. Tap the heart on any piece to save it.</div>'; }
+  wish.forEach(function(id){
+    var p=byId(id); if(!p) return;
+    var r=document.createElement("div"); r.className="row";
+    r.innerHTML='<div class="t">'+pic(p)+'</div><div class="i"><b>'+esc(p.name)+'</b><span>'+esc(p.cat)+' · '+rupee(p.price)+'</span></div><button class="rm">Remove</button>';
+    r.querySelector(".rm").onclick=function(){ toggle(id); };
+    l.appendChild(r);
+  });
+  var total=0, lines=[];
+  wish.forEach(function(id){ var p=byId(id); if(p){ total+=p.price; lines.push("- "+p.name+" ("+rupee(p.price)+")"); }});
+  var msg=wish.length?"Hi! I would like to order these pieces from my wishlist:\n"+lines.join("\n")+"\nTotal: "+rupee(total):"Hi! I have a question.";
+  document.getElementById("waSend").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+}
+function update(){
+  document.getElementById("count").textContent=wish.length;
+  renderGrid(); if(curCat) renderGrid("cgrid",curCat); if(curProd) prodRefresh(); anim=false; renderDrawer();
+}
+function openD(o){
+  document.getElementById("drawer").classList.toggle("on",o);
+  document.getElementById("drawer").setAttribute("aria-hidden",String(!o));
+  document.getElementById("scrim").classList.toggle("on",o);
+}
+document.getElementById("openWl").onclick=function(){ openD(true); };
+document.getElementById("closeWl").onclick=function(){ openD(false); };
+document.getElementById("scrim").onclick=function(){ openD(false); };
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") openD(false); });
+document.getElementById("waMain").href="https://wa.me/"+WHATSAPP; document.getElementById("waFoot").href="https://wa.me/"+WHATSAPP;
+var cart={}, pay="upi", FREE=499, SHIP=80;
+try{ cart=JSON.parse(localStorage.getItem("cart")||"{}")||{}; }catch(e){ cart={}; }
+var PAY=[{k:"upi",t:"UPI",s:"GPay, PhonePe, Paytm. UPI is the only payment we accept."}];
+function $(i){ return document.getElementById(i); }
+function sums(){ var s=0,n=0; for(var k in cart){ var p=byId(+k); if(p){ s+=p.price*cart[k]; n+=cart[k]; } } return {s:s,n:n,ship:(s>=FREE||!n)?0:SHIP}; }
+function csave(){ try{ localStorage.setItem("cart",JSON.stringify(cart)); }catch(e){} }
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove("on"); },1600); }
+function addCart(id){ cart[id]=(cart[id]||0)+1; csave(); cupdate(); toast("Added to your bag"); var b=$("openCart"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+function qty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; csave(); cupdate(); }
+function cupdate(){
+  var m=sums(), l=$("cartList"); l.innerHTML=""; $("ccount").textContent=m.n;
+  if(!m.n) l.innerHTML='<div class="empty">Your bag is empty. Add a piece you love.</div>';
+  for(var k in cart){ (function(id){ var p=byId(id); if(!p) return; var r=document.createElement("div"); r.className="row";
+    r.innerHTML='<div class="t">'+pic(p)+'</div><div class="i"><b>'+esc(p.name)+'</b><span>'+rupee(p.price)+'</span><div class="q"><button aria-label="Fewer">−</button><span>'+cart[id]+'</span><button aria-label="More">+</button></div></div>';
+    var b=r.querySelectorAll("button"); b[0].onclick=function(){ qty(id,-1); }; b[1].onclick=function(){ qty(id,1); }; l.appendChild(r); })(+k); }
+  $("sub").textContent=rupee(m.s); $("shp").textContent=m.ship?rupee(m.ship):"Free"; $("tt").textContent=rupee(m.s+m.ship);
+  $("pgf").style.width=Math.min(100,m.s/FREE*100)+"%";
+  $("pgt").textContent=m.s>=FREE?"You’ve unlocked free shipping":"Add "+rupee(FREE-m.s)+" more for free shipping";
+  $("goCo").disabled=!m.n;
+}
+function openC(o){ $("cart").classList.toggle("on",o); $("cart").setAttribute("aria-hidden",String(!o)); $("scrim").classList.toggle("on",o); }
+function closeAll(){ openD(false); openC(false); $("co").classList.remove("on"); }
+$("openCart").onclick=function(){ openD(false); openC(true); };
+$("closeCart").onclick=closeAll; $("scrim").onclick=closeAll; $("closeCo").onclick=closeAll; $("doneClose").onclick=closeAll;
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeAll(); });
+$("goCo").onclick=function(){ openC(false); $("coForm").hidden=false; $("coPay").hidden=true; $("coDone").hidden=true; $("co").classList.add("on"); };
+var po=$("payOpts");
+PAY.forEach(function(p){ var lb=document.createElement("label"); lb.className="po"; lb.innerHTML='<input type="radio" name="pm" value="'+p.k+'"'+(p.k===pay?" checked":"")+'><div><b>'+p.t+'</b><span>'+p.s+'</span></div>'; lb.querySelector("input").onchange=function(){ pay=p.k; }; po.appendChild(lb); });
+$("place").onclick=function(){
+  var f=["fn","ph","ad","pin"].map(function(i){ return $(i).value.trim(); });
+  if(!f[0]||f[1].replace(/\D/g,"").length<10||!f[2]||!/^\d{6}$/.test(f[3])){ $("err").textContent="Please add your name, a 10-digit phone number, address and 6-digit pincode."; return; }
+  $("err").textContent="";
+  var m=sums(), total=m.s+m.ship+(pay==="cod"?40:0), id="SKY"+String(Date.now()).slice(-6), lines=[];
+  for(var k in cart){ var p=byId(+k); if(p) lines.push("- "+p.name+" x"+cart[k]); }
+  var pm=PAY.filter(function(x){ return x.k===pay; })[0].t;
+  var msg="New order "+id+"\n"+lines.join("\n")+"\nTotal: "+rupee(total)+"\nPayment: "+pm+"\nName: "+f[0]+"\nPhone: "+f[1]+"\nAddress: "+f[2]+" - "+f[3];
+  pending={id:id,total:total}; showQR(id,total);
+  
+  $("coForm").hidden=true; $("coPay").hidden=false;
+};
+var W=["in the shower","at the gym","in the monsoon","all night long"], wi=0, rot=$("rot");
+setInterval(function(){ rot.classList.add("out"); setTimeout(function(){ wi=(wi+1)%W.length; rot.textContent=W[wi]; rot.classList.remove("out"); },350); },2600);
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.15}):null;
+document.querySelectorAll("section .head,.feat .wrap>div,.faq details,.opt,.contact .wrap>*").forEach(function(el){ el.classList.add("rvl"); if(io) io.observe(el); else el.classList.add("in"); });
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var dd=document.querySelector(".dd");
+dd.querySelectorAll(".menu a").forEach(function(a){ a.onclick=function(){ cat=a.getAttribute("data-cat"); renderFilters(); anim=true; renderGrid(); anim=false; dd.classList.add("shut"); a.blur(); }; });
+dd.onmouseleave=function(){ dd.classList.remove("shut"); };
+var gg=$("ggrid");
+function renderGifts(){ gg.innerHTML="";
+PRODUCTS.filter(function(p){return p.gift;}).forEach(function(g){
+  var d=document.createElement("div"); d.className="gcard";
+  d.innerHTML='<div class="bw"><div class="blob" style="--tint:'+esc(g.tint||"#f7e1e5")+'"><div class="bimg">'+(g.img?'<img alt="'+esc(g.name)+'" src="'+esc(g.img)+'">':ICONS.g)+'</div><i class="shine"></i></div>'+(g.mrp?'<span class="badge">Sale</span>':'')+'</div><h3>'+esc(g.name)+'</h3><div class="gmeta">'+(g.mrp?'<s>'+rupee(g.mrp)+'</s>':'')+'<span class="price">'+rupee(g.price)+'</span></div><button class="add">Add to bag</button>';
+  d.querySelector(".add").onclick=function(){ addCart(g.id); };
+  var bw=d.querySelector(".bw"), bl=d.querySelector(".blob"), bi=d.querySelector(".bimg");
+  if(!RM){
+    bw.onpointermove=function(e){
+      var r=bw.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height, dx=x-.5, dy=y-.5;
+      var a=50+dx*34, b=50-dx*34, c=50+dy*34, f=50-dy*34;
+      bw.classList.add("live");
+      bl.style.borderRadius=a+"% "+(100-a)+"% "+(100-b)+"% "+b+"% / "+c+"% "+f+"% "+(100-f)+"% "+(100-c)+"%";
+      bl.style.setProperty("--mx",x*100+"%"); bl.style.setProperty("--my",y*100+"%");
+      bi.style.transform="translate("+dx*18+"px,"+dy*18+"px) scale(1.06)";
+    };
+    bw.onpointerleave=function(){ bw.classList.remove("live"); bl.style.borderRadius=""; bi.style.transform=""; };
+  }
+  gg.appendChild(d);
+});
+}
+renderGifts();
+$("gAll").onclick=function(){ location.hash="gift-sets"; };
+// Reels: src = your video clip (blank = animated placeholder). Starts when the cursor moves over it; tap on phones.
+var REELS=[{t:"Charm necklaces",src:"",v:[110,160,130,175]},{t:"Initial pendants",src:"",v:[150,115,170,135]},{t:"Everyday gold",src:"",v:[125,170,115,150]},{t:"Pendant stack",src:"",v:[165,130,180,120]}];
+function reelSvg(L){
+  var X=[36,82,128,172], s='<svg class="rp" viewBox="0 0 200 355" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="100" cy="350" rx="95" ry="38" fill="#f4f4f6"/>';
+  X.forEach(function(x,i){ var y=L[i], sh=i%2?'<rect x="'+(x-7)+'" y="'+y+'" width="14" height="14" rx="3" transform="rotate(45 '+x+' '+(y+7)+')"/>':'<circle cx="'+x+'" cy="'+(y+8)+'" r="8"/>';
+    s+='<g class="sw" style="transform-origin:'+x+'px 0;animation-delay:-'+(i*.6)+'s"><path d="M'+x+' 0V'+y+'" stroke="#c9a24a" stroke-width="2" stroke-dasharray="2 2" fill="none"/><g fill="#d4af37">'+sh+'</g></g>'; });
+  return s+'</svg>';
+}
+var rl=$("reels"), lastPt="mouse";
+REELS.forEach(function(r){
+  var b=document.createElement("button"); b.className="reel"; b.type="button"; b.setAttribute("aria-label","Play "+r.t+" video");
+  b.innerHTML=(r.src?'<video muted loop playsinline preload="none" src="'+r.src+'"></video>':reelSvg(r.v))+'<span class="rtag">'+r.t+'</span><span class="rpi"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+  var v=b.querySelector("video");
+  function go(on){ b.classList.toggle("on",on); if(v){ if(on){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); v.currentTime=0; } } }
+  b.onpointerenter=function(e){ lastPt=e.pointerType; };
+  b.onpointermove=function(e){ if(e.pointerType==="mouse"&&!RM&&!b.classList.contains("on")) go(true); };
+  b.onpointerleave=function(e){ if(e.pointerType==="mouse") go(false); };
+  b.onclick=function(e){ if(e.detail===0||lastPt!=="mouse"||RM) go(!b.classList.contains("on")); };
+  rl.appendChild(b);
+});
+$("navAll").onclick=function(){ cat="All"; renderFilters(); anim=true; renderGrid(); anim=false; };
+document.querySelectorAll(".cats a,.tc").forEach(function(a){ a.onclick=function(){ cat=a.getAttribute("data-cat"); renderFilters(); anim=true; renderGrid(); anim=false; }; });
+var SLUGS={"new-arrivals":"New Arrivals","best-sellers":"Best Sellers","earrings":"Earrings","necklaces":"Necklaces","rings":"Rings","bracelets":"Bracelets","kada":"Kada","gift-sets":"Gifting","all-products":"All"};
+function slugOf(c){ for(var k in SLUGS){ if(SLUGS[k]===c) return k; } return ""; }
+function inCat(p,c){ return c==="All"||p.cat===c||(c==="New Arrivals"&&p.new)||(c==="Best Sellers"&&p.best); }
+document.querySelectorAll("[data-cat]").forEach(function(a){ var s=slugOf(a.getAttribute("data-cat")); if(s) a.setAttribute("href","#"+s); });
+$("navAll").setAttribute("href","#all-products");
+var T0=document.title;
+function route(){
+  var h=location.hash.slice(1), c=SLUGS[h], inSub=!!(curCat||curProd), was=inSub||document.body.classList.contains("polview"), m=/^product-(\d+)$/.exec(h), pr=m&&byId(+m[1]);
+  document.body.classList.toggle("adminview",h==="admin"); if(h==="admin"){ showAdmin(); return; }
+  if(pr){ showProd(pr); return; }
+  if(POL[h]){ showPol(h); return; }
+  if(c){
+    curCat=c; curProd=null; document.body.classList.remove("prodview","polview"); document.body.classList.add("catview");
+    var n=PRODUCTS.filter(function(p){ return inCat(p,c); }).length, t=(c==="All"?"All products":c);
+    $("cTitle").textContent=t; $("cCrumb").textContent=t; $("cCount").textContent=n+(n===1?" piece":" pieces");
+    $("cEmpty").hidden=n>0; anim=true; renderGrid("cgrid",c); anim=false; document.title=t+" – "+T0;
+    closeAll(); window.scrollTo(0,0);
+  } else if(inSub&&(h==="why"||h==="faq"||h==="contact")){
+    var el=$(h); if(el) el.scrollIntoView();
+  } else {
+    curCat=null; curProd=null; document.body.classList.remove("catview","prodview","polview"); document.title=T0;
+    var e2=h&&$(h); if(e2) e2.scrollIntoView(); else if(was) window.scrollTo(0,0);
+  }
+}
+function relOf(p){ var s=PRODUCTS.filter(function(x){ return x.id!==p.id&&x.cat===p.cat; }); if(s.length<4) s=s.concat(PRODUCTS.filter(function(x){ return x.id!==p.id&&x.cat!==p.cat; })); return s.slice(0,4); }
+function prodRefresh(){ var p=byId(curProd); if(!p) return; $("pWl").textContent=wish.indexOf(p.id)>-1?"♥ Saved to wishlist":"♡ Save to wishlist"; renderGrid("rgrid",null,relOf(p)); }
+function showProd(p){
+  curProd=p.id; curCat=null; document.body.classList.remove("polview"); document.body.classList.add("catview","prodview");
+  $("pPic").innerHTML=pic(p); $("pName").textContent=p.name;
+  $("pPrice").innerHTML=(p.mrp?"<s>"+rupee(p.mrp)+"</s>":"")+rupee(p.price);
+  $("pCrumb").textContent=p.name; var cl=$("pCatLink"); cl.textContent=p.cat; cl.setAttribute("href","#"+slugOf(p.cat));
+  $("pDesc").textContent=p.desc||"Anti-tarnish, waterproof and gentle on skin. Made for every day.";
+  $("pAdd").onclick=function(){ addCart(p.id); };
+  $("pBuy").onclick=function(){ addCart(p.id); openD(false); openC(true); };
+  $("pWl").onclick=function(){ toggle(p.id); };
+  anim=true; prodRefresh(); anim=false;
+  document.title=p.name+" – "+T0; closeAll(); window.scrollTo(0,0);
+}
+var POL={
+"privacy-policy":{t:"Privacy policy",b:'<p>We collect only what we need to process your order.</p><h3>What we collect</h3><p>Your name, phone number, delivery address and pincode when you check out. Your wishlist and bag are saved on your own device and are not sent to us until you place an order or message us.</p><h3>How we use it</h3><ul><li>To confirm, pack and deliver your order</li><li>To contact you about your order on WhatsApp or by phone</li></ul><h3>Sharing</h3><p>We do not sell your details. We share your name, address and phone number only with delivery partners so they can reach you.</p><h3>Your choices</h3><p>Message us on WhatsApp to see, correct or delete the details we hold about you.</p>'},
+"refund-policy":{t:"Refund policy",b:'<h3>Returns</h3><p>Not right? Message us within 7 days of delivery with your order number and we will help.</p><h3>Damaged or wrong item</h3><p>An unboxing video is compulsory for any damaged, defective or wrong-item claim. Record one continuous video from the moment you open the sealed parcel, showing the shipping label and the item inside. Claims without an unboxing video cannot be accepted. Once we have checked the video, we will replace the item or refund you.</p><h3>Conditions</h3><ul><li>A clear, uncut unboxing video is required for damaged, defective or wrong-item claims</li><li>The piece must be unused and in its original pouch or box</li><li>Gift hampers must be returned complete</li></ul><h3>Refunds</h3><p>Approved refunds are paid back to your UPI ID within 5–7 business days of us receiving the item.</p>'},
+"terms-of-service":{t:"Terms of service",b:'<p>By using this website and placing an order, you agree to these terms.</p><h3>Orders and prices</h3><p>All prices are in Indian rupees (₹). We may change prices or stop selling a piece at any time. An order is confirmed once we have received your payment.</p><h3>Payment</h3><p>We accept UPI only.</p><h3>Products</h3><p>Colours may look slightly different on your screen. Please follow the care tips in our FAQ to keep your jewellery looking its best.</p><h3>Liability</h3><p>To the extent allowed by law, our liability is limited to the price you paid for the product. These terms are governed by the laws of India.</p>'},
+"shipping-policy":{t:"Shipping policy",b:'<h3>Dispatch and delivery</h3><p>Orders ship in 1–2 business days and arrive in 3–5 business days.</p><h3>Shipping charges</h3><p>Shipping is free on orders of ₹499 and above. Below that, a flat ₹80 applies.</p><h3>Delivery details</h3><p>Please give a complete address and a working phone number. Delivery partners may call you before delivery.</p><h3>Order status</h3><p>Message us on WhatsApp with your order number and we will tell you where your order is.</p>'}
+};
+function showPol(h){
+  var p=POL[h]; curCat=null; curProd=null;
+  document.body.classList.remove("prodview"); document.body.classList.add("catview","polview");
+  $("polTitle").textContent=p.t; $("polCrumb").textContent=p.t; $("polBody").innerHTML=p.b;
+  document.title=p.t+" – "+T0; closeAll(); window.scrollTo(0,0);
+}
+function renderTiles(){
+  var t=$("tiles"); t.innerHTML="";
+  ["Earrings","Necklaces","Rings","Bracelets","Kada"].forEach(function(c){
+    var L=PRODUCTS.filter(function(p){ return p.cat===c; }); if(!L.length) return;
+    
+    var a=document.createElement("a"); a.className="card tile"; a.setAttribute("href","#"+slugOf(c));
+    a.innerHTML='<div class="pic">'+(TILEIC[c]||ICONS[L[0].ic])+'</div><h3>'+c+'</h3><div class="tmeta">Shop now</div>';
+    t.appendChild(a);
+  });
+}
+function upiUrl(id,amt){ return "upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent(BRAND)+"&am="+amt.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Order "+id); }
+function showQR(id,amt){
+  var u=upiUrl(id,amt); $("payAmt").textContent="Order "+id+" · Pay "+rupee(amt); $("upiLink").setAttribute("href",u); $("upiId").textContent=UPI_ID;
+  var box=$("qr"); box.innerHTML="";
+  try{ var q=qrcode(0,"M"); q.addData(u); q.make(); box.innerHTML='<img alt="UPI payment QR code" style="width:220px;height:220px;image-rendering:pixelated;display:block" src="'+q.createDataURL(6,4)+'">'; }catch(e){ box.textContent="QR could not load. Please pay to the UPI ID below."; }
+}
+$("paidBtn").onclick=function(){ if(!pending) return; $("doneTxt").textContent="Thank you for shopping with "+BRAND+". Your order "+pending.id+" for "+rupee(pending.total)+" is confirmed."; $("coPay").hidden=true; $("coDone").hidden=false; cart={}; csave(); cupdate(); pending=null; };
+window.addEventListener("hashchange",route);
+// Hero banner photo: paste your image as a data: URI between the quotes (blank = soft blush background)
+var HERO_IMG=""; if(HERO_IMG){ $("hero").style.setProperty("--hero-img","url("+HERO_IMG+")"); $("hero").classList.add("img"); $("hslot").style.display="none"; }
+$("hfile").onchange=function(){ var f=this.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ $("hero").style.setProperty("--hero-img","url("+r.result+")"); $("hero").classList.add("img"); $("hslot").style.display="none"; }; r.readAsDataURL(f); };
+// Video below the questions: put your video link or data: URI between the quotes
+var VIDEO_SRC="";
+function showVid(src){ var v=$("vplayer"); v.src=src; v.style.display="block"; $("vslot").style.display="none"; }
+if(VIDEO_SRC) showVid(VIDEO_SRC);
+$("vfile").onchange=function(){ var f=this.files[0]; if(f) showVid(URL.createObjectURL(f)); };
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pic(p){ var u=p.img; return (u&&/^(\/_blob\/|https:\/\/|data:image\/)/.test(u))?'<img alt="" loading="lazy" src="'+esc(u)+'" style="width:100%;height:100%;object-fit:cover;display:block">':(TILEIC[p.cat]||ICONS[p.ic]||ICONS.o); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+var CATS=["Earrings","Bracelets","Necklaces","Rings","Kada","Gifting"], ICS=[["o","Round"],["d","Drop"],["l","Chain"],["g","Gift box"]];
+var DEF={settings:{brand:BRAND,whatsapp:WHATSAPP,upi:UPI_ID,free:FREE,ship:SHIP},products:clone(PRODUCTS),css:""};
+var CFG=null, ADM={st:null,dirty:false,tab:"products",q:"",msg:"",open:null}, CFG_RES, cfgReady=new Promise(function(r){ CFG_RES=r; }); setTimeout(function(){ CFG_RES(); },10000);
+function norm(o){ o=o||{}; o.settings=Object.assign({},DEF.settings,o.settings||{}); o.products=Array.isArray(o.products)?o.products:clone(DEF.products); o.css=o.css||""; return o; }
+function applyConfig(c){
+  var s=c.settings||{}, n=function(v,d){ return (v===""||v==null||isNaN(+v)||+v<0)?d:+v; };
+  if(s.brand) BRAND=String(s.brand); if(s.whatsapp) WHATSAPP=String(s.whatsapp).replace(/\D/g,""); if(s.upi) UPI_ID=String(s.upi);
+  FREE=n(s.free,FREE); SHIP=n(s.ship,SHIP);
+  if(Array.isArray(c.products)) PRODUCTS=c.products.filter(function(p){ return p&&!p.hide; });
+  wish=wish.filter(function(id){ return byId(id); }); for(var k in cart){ if(!byId(+k)) delete cart[k]; }
+  (function(w){ document.querySelector(".logo").innerHTML=esc(w.slice(0,-1).join(" "))+(w.length>1?" ":"")+'<span class="lb">'+esc(w[w.length-1])+'</span>'; })(String(BRAND).split(" ")); $("fbrand").textContent=BRAND; T0=BRAND+" \u2013 Anti-tarnish Jewellery";
+  document.querySelectorAll(".mq span,.pdl li").forEach(function(el){ el.textContent=el.textContent.replace(/\u20b9[\d,]+/,rupee(FREE)); });
+  var sp=POL["shipping-policy"]; sp.b=sp.b.replace(/\u20b9[\d,]+ and above/,rupee(FREE)+" and above").replace(/flat \u20b9[\d,]+/,"flat "+rupee(SHIP));
+  $("customcss").textContent=typeof c.css==="string"?c.css:""; $("waMain").href="https://wa.me/"+WHATSAPP; $("waFoot").href="https://wa.me/"+WHATSAPP;
+  save(); csave(); renderGifts(); renderTiles(); update(); cupdate();
+  if(!document.body.classList.contains("adminview")) route();
+}
+function fld(l,f,v,t){ return '<label>'+l+'<input data-f="'+f+'" type="'+(t||"text")+'" value="'+esc(v==null?"":v)+'"'+(t==="number"?' min="0" inputmode="numeric"':'')+'></label>'; }
+function sel(l,f,o,v){ return '<label>'+l+'<select data-f="'+f+'">'+o.map(function(x){ var a=Array.isArray(x)?x[0]:x, b=Array.isArray(x)?x[1]:x; return '<option value="'+esc(a)+'"'+(a===v?' selected':'')+'>'+esc(b)+'</option>'; }).join("")+'</select></label>'; }
+function chk(l,f,v){ return '<label class="ck"><input type="checkbox" data-f="'+f+'"'+(v?' checked':'')+'> '+l+'</label>'; }
+function pcard(p,i){
+  return '<details class="pc" data-i="'+i+'" data-s="'+esc((p.name+" "+p.cat).toLowerCase())+'"'+(ADM.open===p.id?' open':'')+'><summary><span class="pt">'+pic(p)+'</span><b>'+esc(p.name)+'</b><span class="admut">'+esc(p.cat)+' \u00b7 '+rupee(+p.price||0)+(p.hide?' \u00b7 hidden':'')+'</span></summary><div class="pf">'+
+  fld("Name","name",p.name)+sel("Category","cat",CATS,p.cat)+fld("Price (\u20b9)","price",p.price,"number")+fld("Original price (optional, shows Sale)","mrp",p.mrp,"number")+sel("Icon when no photo","ic",ICS,p.ic)+
+  '<label class="fw">Description<textarea data-f="desc" rows="3">'+esc(p.desc||"")+'</textarea></label>'+
+  chk("New arrival","new",p.new)+chk("Best seller","best",p.best)+chk("Show in Gifting section","gift",p.gift)+chk("Hide from store","hide",p.hide)+
+  '<label class="fw">Photo (JPG or PNG)<input type="file" accept="image/*" data-up></label><div class="fw adbtns">'+(p.img?'<button class="btn ghost" data-rm>Remove photo</button>':'')+'<button class="btn ghost" data-del style="margin-left:auto">Delete product</button></div></div></details>';
+}
+function adDirty(v){ ADM.dirty=v; var b=$("adSave"), m=$("adMsg"); if(b) b.disabled=!v; if(m) m.textContent=v?"Unsaved changes":(ADM.msg||""); }
+function drawTab(){
+  var st=ADM.st, b=$("adBody"), h="";
+  if(ADM.tab==="products"){
+    h='<div class="adbar"><input id="adQ" type="search" placeholder="Search products" aria-label="Search products" value="'+esc(ADM.q)+'"><button class="btn" id="adAdd">+ Add product</button></div><p class="admut">'+st.products.length+' products. Press Save to publish changes to your store.</p>'+st.products.map(pcard).join("");
+  } else if(ADM.tab==="settings"){
+    var o=st.settings;
+    h='<div class="adset" data-set="1">'+fld("Brand name","brand",o.brand)+fld("WhatsApp number (country code + number, digits only)","whatsapp",o.whatsapp)+fld("UPI ID","upi",o.upi)+fld("Free shipping from (\u20b9)","free",o.free,"number")+fld("Shipping charge below that (\u20b9)","ship",o.ship,"number")+'</div>';
+  } else {
+    h='<p class="admut">Advanced: edit the raw data, press Apply, then Save.</p><textarea id="adJson" rows="14" spellcheck="false">'+esc(JSON.stringify({settings:st.settings,products:st.products},null,2))+'</textarea><div class="adbtns" style="margin:10px 0 18px"><button class="btn ghost" id="adApply">Apply to editor</button><button class="btn ghost" id="adDl">Download backup</button><button class="btn ghost" id="adReset">Reset to defaults</button></div><p class="err" id="adErr"></p><h3 style="font-size:1.4rem;margin:8px 0 4px">Custom CSS</h3><p class="admut">Style tweaks for the whole store, for example .btn{border-radius:99px}</p><textarea id="adCss" rows="8" spellcheck="false">'+esc(st.css||"")+'</textarea>';
+  }
+  b.innerHTML=h;
+}
+function drawAdmin(){
+  var t=ADM.tab, names={products:"Products",settings:"Settings",code:"Code"};
+  $("adminpage").innerHTML='<div class="adw"><div class="adtop"><h2>Store dashboard</h2><div class="adbtns"><span id="adMsg" class="admsg" role="status"></span><a class="btn ghost" href="#top">View store</a><button class="btn" id="adSave">Save changes</button></div></div><div class="adtabs">'+Object.keys(names).map(function(x){ return '<button class="chip" data-tab="'+x+'" aria-pressed="'+(x===t)+'">'+names[x]+'</button>'; }).join("")+'</div><div id="adBody"></div></div>';
+  drawTab(); adDirty(ADM.dirty);
+}
+async function showAdmin(){
+  window.scrollTo(0,0); document.title="Dashboard \u2013 "+BRAND; var box=$("adminpage");
+  var u=window.claude&&await claude.use("user"), ok=u?await u.canEdit():false;
+  if(!ok){ box.innerHTML='<div class="adw"><h2 style="padding-top:24px">Store dashboard</h2><p class="admut">Only the store owner or editors can open this page. If that is you, open this store from claude.ai while signed in.</p><a class="btn ghost" href="#top">Back to store</a></div>'; return; }
+  box.innerHTML='<div class="adw"><p class="admut" style="padding-top:24px">Loading your store data\u2026</p></div>';
+  await cfgReady; if(!document.body.classList.contains("adminview")) return;
+  if(!ADM.st) ADM.st=norm(clone(CFG||DEF)); drawAdmin();
+}
+function adCheck(st){
+  var s=st.settings; if(!String(s.brand||"").trim()) return "Add a brand name.";
+  s.whatsapp=String(s.whatsapp||"").replace(/\D/g,""); if(s.whatsapp.length<10) return "WhatsApp number needs the country code and number, digits only.";
+  if(String(s.upi||"").indexOf("@")<1) return "UPI ID should look like name@bank.";
+  s.free=+s.free; s.ship=+s.ship; if(!(s.free>=0)||!(s.ship>=0)) return "Shipping amounts must be numbers.";
+  var seen={};
+  for(var i=0;i<st.products.length;i++){ var p=st.products[i]; if(!String(p.name||"").trim()) return "Product "+(i+1)+" needs a name.";
+    p.price=+p.price; if(!(p.price>=0)) return p.name+": enter a valid price."; p.mrp=(p.mrp===""||p.mrp==null)?"":+p.mrp;
+    if(CATS.indexOf(p.cat)<0) return p.name+": pick a category."; p.id=+p.id; if(!p.id||seen[p.id]) p.id=Math.max.apply(null,st.products.map(function(x){ return +x.id||0; }))+1; seen[p.id]=1; }
+  return "";
+}
+async function adSave(){
+  var st=ADM.st, er=adCheck(st); if(er){ toast(er); return; }
+  try{ var db=window.claude&&await claude.use("db"); if(!db){ toast("Saving is not available here"); return; }
+    var out=clone(st); out.updated=Date.now(); await db.doc("store/config").set(out); ADM.msg="Saved"; adDirty(false); toast("Saved. Your store is updated.");
+  }catch(e){ toast("Could not save: "+((e&&e.message)||"unknown error")); }
+}
+async function adUpload(el,p){
+  var f=el.files[0]; if(!f) return;
+  try{ var as=window.claude&&await claude.use("assets"); if(!as){ toast("Photo upload is not available"); return; } toast("Uploading\u2026");
+    var bm=await createImageBitmap(f), sc=Math.min(1,1000/Math.max(bm.width,bm.height)), c=document.createElement("canvas"); c.width=Math.round(bm.width*sc); c.height=Math.round(bm.height*sc);
+    c.getContext("2d").drawImage(bm,0,0,c.width,c.height); var blob=await new Promise(function(r){ c.toBlob(r,"image/jpeg",.85); });
+    var r=await as.upload(blob); p.img=r.url; ADM.open=p.id; adDirty(true); drawTab(); toast("Photo added");
+  }catch(e){ toast("Upload failed"); }
+}
+function arm(t,label,fn){ if(t.getAttribute("data-arm")){ fn(); return; } var old=t.textContent; t.setAttribute("data-arm","1"); t.textContent=label; setTimeout(function(){ t.removeAttribute("data-arm"); t.textContent=old; },3000); }
+(function(){
+  var box=$("adminpage");
+  box.addEventListener("input",function(e){
+    var el=e.target, f=el.getAttribute("data-f");
+    if(el.id==="adQ"){ ADM.q=el.value; var q=el.value.toLowerCase(); box.querySelectorAll(".pc").forEach(function(c){ c.hidden=c.getAttribute("data-s").indexOf(q)<0; }); return; }
+    if(el.id==="adCss"){ ADM.st.css=el.value; adDirty(true); return; }
+    if(!f) return; var d=el.closest(".pc");
+    if(d){ var p=ADM.st.products[+d.getAttribute("data-i")]; p[f]=el.type==="checkbox"?(el.checked?1:0):(el.type==="number"?(el.value===""?"":+el.value):el.value); if(f==="name") d.querySelector("summary b").textContent=el.value; }
+    else if(el.closest("[data-set]")) ADM.st.settings[f]=el.value;
+    adDirty(true);
+  });
+  box.addEventListener("change",function(e){ var el=e.target; if(el.hasAttribute("data-up")){ var d=el.closest(".pc"); adUpload(el,ADM.st.products[+d.getAttribute("data-i")]); } });
+  box.addEventListener("click",function(e){
+    var t=e.target.closest("button"); if(!t) return; var d=t.closest(".pc"), st=ADM.st;
+    if(t.hasAttribute("data-tab")){ ADM.tab=t.getAttribute("data-tab"); drawAdmin(); }
+    else if(t.id==="adSave") adSave();
+    else if(t.id==="adAdd"){ var id=Math.max.apply(null,st.products.map(function(x){ return +x.id||0; }))+1; st.products.unshift({id:id,name:"New product",cat:"Earrings",price:499,ic:"o"}); ADM.open=id; ADM.q=""; adDirty(true); drawTab(); }
+    else if(t.hasAttribute("data-rm")){ var p=st.products[+d.getAttribute("data-i")]; delete p.img; ADM.open=p.id; adDirty(true); drawTab(); }
+    else if(t.hasAttribute("data-del")){ arm(t,"Tap again to delete",function(){ st.products.splice(+d.getAttribute("data-i"),1); adDirty(true); drawTab(); }); }
+    else if(t.id==="adReset"){ arm(t,"Tap again to confirm",function(){ ADM.st=norm(clone(DEF)); adDirty(true); drawTab(); toast("Defaults loaded. Press Save to publish."); }); }
+    else if(t.id==="adApply"){
+      try{ var o=JSON.parse($("adJson").value); if(!Array.isArray(o.products)) throw new Error("products must be a list");
+        o.products.forEach(function(x,i){ if(!x||!String(x.name||"").trim()||isNaN(+x.price)) throw new Error("Product "+(i+1)+" needs a name and a price"); });
+        st.products=o.products; if(o.settings) st.settings=Object.assign(st.settings,o.settings); $("adErr").textContent=""; adDirty(true); toast("Applied. Review, then Save.");
+      }catch(x){ $("adErr").textContent="Could not apply: "+x.message; }
+    }
+    else if(t.id==="adDl"){ (async function(){ try{ var dl=window.claude&&await claude.use("downloads"); if(!dl){ toast("Download is not available"); return; } await dl.save({filename:"store-backup.json",data:JSON.stringify({settings:st.settings,products:st.products,css:st.css},null,2)}); }catch(x){ toast("Download cancelled"); } })(); }
+  });
+})();
+renderFilters(); update(); cupdate(); renderTiles(); route();
+
+(async function(){
+  try{ var db=window.claude&&await claude.use("db"); if(!db){ CFG_RES(); return; }
+    db.doc("store/config").onSnapshot(function(sn){
+      try{ if(sn.exists){ CFG=sn.data(); applyConfig(CFG); if(!ADM.dirty&&ADM.st){ ADM.st=norm(clone(CFG)); if(document.body.classList.contains("adminview")&&$("adBody")) drawAdmin(); } } }catch(e){}
+      CFG_RES();
+    },function(){ CFG_RES(); });
+  }catch(e){ CFG_RES(); }
+})();
+</script>
+</body>
+</html>
